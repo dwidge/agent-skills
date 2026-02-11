@@ -1,0 +1,25 @@
+declare module "https://esm.sh/@supabase/supabase-js@2" {
+  export * from "@supabase/supabase-js";
+}
+
+declare module "https://deno.land/std/http/server.ts" {
+    export interface ConnInfo {
+        localAddr: Deno.Addr;
+        remoteAddr: Deno.Addr;
+    }
+    export type Handler = (
+        request: Request,
+        connInfo: ConnInfo,
+    ) => Response | Promise<Response>;
+    export interface ServeInit extends Partial<Deno.ListenOptions> {
+        handler: Handler;
+        onError?: (error: unknown) => Response | Promise<Response>;
+        onListen?: (params: { hostname: string; port: number }) => void;
+        signal?: AbortSignal;
+    }
+    export function serve(handler: Handler, options?: ServeInit): void;
+}
+
+declare module "https://deno.land/std@0.190.0/http/server.ts" {
+    export * from "https://deno.land/std/http/server.ts";
+}
